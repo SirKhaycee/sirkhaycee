@@ -213,32 +213,38 @@ const C = {
   posts: [
     { num:1, date:"7 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2119089995000823847",
-      impressions:2958, engagements:28, likes:22, retweets:3, replies:3, bookmarks:0 },
+      impressions:2961, engagements:28, likes:22, retweets:3, replies:3, bookmarks:0 },
     { num:2, date:"16 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2122331500607680744",
-      impressions:4139, engagements:68, likes:50, retweets:5, replies:12, bookmarks:1 },
+      impressions:4142, engagements:68, likes:50, retweets:5, replies:12, bookmarks:1 },
     { num:3, date:"17 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2122701305449701601",
-      impressions:3109, engagements:57, likes:45, retweets:6, replies:4, bookmarks:2 },
+      impressions:3114, engagements:57, likes:45, retweets:6, replies:4, bookmarks:2 },
     { num:4, date:"19 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2123277070327279879",
-      impressions:2044, engagements:24, likes:21, retweets:0, replies:2, bookmarks:1 },
+      impressions:2046, engagements:24, likes:21, retweets:0, replies:2, bookmarks:1 },
     { num:5, date:"25 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2125624934642618698",
-      impressions:1436, engagements:29, likes:26, retweets:1, replies:2, bookmarks:0 },
+      impressions:1449, engagements:29, likes:26, retweets:1, replies:2, bookmarks:0 },
     { num:6, date:"25 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2125628890983051693",
-      impressions:3211, engagements:67, likes:43, retweets:8, replies:6, bookmarks:10 },
+      impressions:3272, engagements:67, likes:45, retweets:8, replies:6, bookmarks:8 },
     { num:7, date:"26 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2126077845126762519",
-      impressions:3182, engagements:53, likes:36, retweets:5, replies:4, bookmarks:8 },
+      impressions:3246, engagements:52, likes:36, retweets:5, replies:4, bookmarks:7 },
     { num:8, date:"29 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2127072177891459231",
-      impressions:2675, engagements:50, likes:38, retweets:4, replies:8, bookmarks:0 },
+      impressions:2870, engagements:52, likes:40, retweets:3, replies:9, bookmarks:0 },
     { num:9, date:"30 Nov 2026", type:"X post",
       url:"https://x.com/sirkhaycee/status/2127446438531461141",
-      impressions:1019, engagements:4, likes:2, retweets:0, replies:2, bookmarks:0 },
+      impressions:4138, engagements:119, likes:87, retweets:8, replies:16, bookmarks:6 },
   ],
+  /* full campaign totals — all posts, quotes and replies */
+  totals: {
+    impressions: 45378,
+    engagements: 761,
+    activities:  47,
+  },
 };
 
 (function(){
@@ -282,8 +288,8 @@ const C = {
   const posts = C.posts;
   const done  = posts.filter(p=>p.url).length;
   const pct   = Math.min(100,Math.round(done/C.total*100));
-  const totalImp = posts.reduce((s,p)=>s+(p.impressions||0),0);
-  const totalEng = posts.reduce((s,p)=>s+(p.engagements||0),0);
+  const totalImp = (C.totals&&C.totals.impressions)||posts.reduce((s,p)=>s+(p.impressions||0),0);
+  const totalEng = (C.totals&&C.totals.engagements)||posts.reduce((s,p)=>s+(p.engagements||0),0);
   const totalVidViews = posts.reduce((s,p)=>s+(p.video?p.video.views:0),0);
 
   /* Results grid */
